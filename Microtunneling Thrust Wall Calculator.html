@@ -115,6 +115,64 @@ html.emb .card{border-left-width:1px;border-right-width:1px;border-radius:14px}
 :root[data-theme="claude"]{color-scheme:light;--bg:#faf9f5;--panel:#fffdf8;--bg3:#efede4;--bd:#e5e1d6;--ac:#b8532f;--ok:#4a7a35;--wn:#9a5b0b;--tx:#29261b;--t2:#5e5a4c;--pp-bg:#fffdf8;--pp-it:#f7f5ee;--pp-bd:#b8532f;--pp-ib:#ddd7c7;--pp-tx:#29261b}
 :root[data-theme="hc"]{color-scheme:dark;--bg:#000;--panel:#000;--bg3:#000;--bd:#fff;--ac:#fff;--ok:#0f0;--wn:#ff0;--tx:#fff;--t2:#fff;--pp-bg:#000;--pp-it:#000;--pp-bd:#fff;--pp-ib:#fff;--pp-tx:#fff}
 :root[data-theme="hc"] body{background:#000}
+
+/* Build 56 — capital labels, profile/menu button, side menu (Language, 4 themes, Quick Guide). Standalone page only; hidden in embed mode and in print. No calculation code is touched. */
+#gi .f label,#cx .f label{text-transform:uppercase}
+.th .ct2{display:none}
+.pbtn{display:inline-flex;align-items:center;gap:9px;flex:none;height:44px;min-width:44px;padding:0 12px 0 5px;border:1px solid var(--bd);border-radius:999px;background:var(--bg3);color:var(--tx);cursor:pointer}
+.pbtn:focus-visible,.pdb:focus-visible,.pdx:focus-visible,.pdi>summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.pbtn .av,.pdh .av{display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,var(--ok),color-mix(in srgb,var(--ok) 55%,#000));line-height:1}
+.pbtn .av{width:34px;height:34px;font-size:19px}
+.pbtn .bars{display:flex;flex-direction:column;gap:4px}
+.pbtn .bars i{display:block;width:18px;height:2.5px;border-radius:2px;background:var(--ac)}
+#pdo{position:fixed;inset:0;z-index:190;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+#pd{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:200;width:min(88vw,340px);overflow-y:auto;overscroll-behavior:contain;background:var(--panel);color:var(--tx);border-inline-start:1px solid var(--bd);box-shadow:-6px 0 28px rgba(0,0,0,.4);padding:env(safe-area-inset-top,0px) 0 calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(100%);visibility:hidden;transition:transform .22s ease,visibility .22s}
+:root[dir="rtl"] #pd{transform:translateX(-100%);box-shadow:6px 0 28px rgba(0,0,0,.4)}
+body.pdopen{overflow:hidden}
+body.pdopen #pd{transform:none;visibility:visible}
+body.pdopen #pdo{opacity:1;visibility:visible}
+.pdx{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));inset-inline-end:8px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--tx);font-size:20px;cursor:pointer}
+.pdh{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px 20px 14px;margin:0 0 4px;background:var(--bg3);border-bottom:1px solid var(--bd)}
+.pdh .av{width:52px;height:52px;font-size:28px}
+.pdn{display:block;width:100%;white-space:nowrap;overflow:hidden;font-family:'Rajdhani','Exo 2',system-ui,sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--ac);line-height:1.3;direction:ltr;text-align:start}
+.pdi{border-bottom:1px solid var(--bd)}
+.pdi>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:50px;padding:12px 20px;font-size:15px;font-weight:700;color:var(--tx);cursor:pointer}
+.pdi>summary::-webkit-details-marker{display:none}
+.pdi>summary::before{font-size:18px;width:24px;text-align:center}
+#pdL>summary::before{content:"🌐"}#pdT>summary::before{content:"🎨"}#gdet>summary::before{content:"📖"}
+.pdi>summary::after{content:"▾";margin-inline-start:auto;color:var(--t2);transition:transform .15s}
+.pdi[open]>summary::after{transform:rotate(180deg)}
+.pdr{display:flex;gap:8px;padding:4px 20px 16px}
+.pdr .pdb{flex:0 0 auto;padding:6px 14px}
+.pdr.seg{gap:0;padding:0;margin:4px 20px 16px;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--bg3)}
+.pdr.seg .pdb{flex:1 1 auto;min-width:0;padding:0 6px;border:0;border-radius:0;border-inline-start:1px solid var(--bd);background:transparent;font-size:11.5px;white-space:nowrap}
+.pdr.seg .pdb:first-child{border-inline-start:0}
+.pdr.seg .pdb.on{background:var(--ac);color:var(--bg)}
+.pdb{flex:1 1 0;min-height:44px;padding:6px 8px;border:1px solid var(--bd);border-radius:10px;background:var(--bg3);color:var(--tx);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.pdb.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+#gdet .gt{padding:0 20px;margin-top:0}
+#gdet>.b{display:block;width:calc(100% - 40px)!important;margin:4px 20px 16px}
+html.emb #pb,html.emb #pd,html.emb #pdo{display:none!important}
+@media print{#pb,#pd,#pdo{display:none!important}}
+
+/* Build 57 — Quick Guide as collapsible sections (10 boxes + 3 short topics), like the live app's guide */
+#gdet>summary{white-space:nowrap}
+#gdet .gt{padding:0 20px 4px;margin-top:0;font-size:13px}
+#gl div{margin-bottom:0}
+.gi{line-height:1.55;margin:0 0 6px!important}
+.gh{font-size:11px;color:var(--t2);margin:0 0 10px!important}
+.gs{border:1px solid var(--bd);border-radius:10px;background:var(--bg3);margin:0 0 8px!important}
+.gs>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 12px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--tx);cursor:pointer}
+.gs>summary::-webkit-details-marker{display:none}
+.gs>summary::after{content:"▸";margin-inline-start:auto;flex:none;color:var(--t2);transition:transform .15s}
+.gs[open]>summary::after{transform:rotate(90deg)}
+:root[dir="rtl"] .gs>summary::after{content:"◂"}
+:root[dir="rtl"] .gs[open]>summary::after{transform:rotate(-90deg)}
+.gs .gb{padding:2px 12px 12px;border-top:1px solid var(--bd);line-height:1.5}
+.gr{margin:9px 0 0!important}
+
+/* Build 58 — report footer line (print only) */
+@media print{#rp .fn{font-size:9px;text-align:center;margin-top:5px}}
 </style>
 </head>
 <body>
@@ -124,7 +182,7 @@ html.emb .card{border-left-width:1px;border-right-width:1px;border-radius:14px}
 </div>
 <div class="card">
 <p class="sb" data-k="sub"></p>
-<div class="th"><div class="ctt" data-k="inT"></div><div class="ct2"><select id="lang" class="b" onchange="setLang(this.value)" aria-label="Language"><option value="hi">हिन्दी</option><option value="en">English</option><option value="ar">العربية</option></select><select id="thm" class="b" onchange="thS(this.value)" aria-label="Theme"><option value="light"></option><option value="dark"></option><option value="claude"></option></select></div></div>
+<div class="th"><div class="ctt" data-k="inT"></div><button type="button" class="pbtn" id="pb" onclick="pdOpen()" aria-haspopup="dialog" aria-expanded="false" aria-controls="pd" aria-label="Menu"><span class="av" aria-hidden="true">👷</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
 <div class="rq" id="rq"></div>
 <div class="g" id="gi">
 <div class="f"><label data-k="jack" class="req"></label><div class="ib"><input type="text" id="jk" data-p="600" inputmode="decimal" autocomplete="off"><button type="button" class="ub" data-id="jk" aria-haspopup="listbox" aria-expanded="false" onclick="openPop('jk')"></button></div></div>
@@ -171,8 +229,22 @@ html.emb .card{border-left-width:1px;border-right-width:1px;border-radius:14px}
 <button class="b" style="width:100%;padding:10px" onclick="copyR()" id="cb"></button>
 <div class="nt" data-k="note"></div>
 </div>
-<details class="card" open><summary id="gs"></summary><div class="gt" id="gl"></div><button class="b" style="width:100%;padding:10px" onclick="copyG()" id="gc"></button></details>
 </div>
+<div id="pdo" onclick="pdClose()"></div>
+<aside id="pd" role="dialog" aria-modal="true" aria-labelledby="pdt" aria-hidden="true">
+<button type="button" class="pdx" id="pdx" onclick="pdClose()" aria-label="Close">✕</button>
+<div class="pdh"><div class="av" aria-hidden="true">👷</div><div class="pdn" id="pdt">MICROTUNNELING THRUST WALL CALCULATOR</div></div>
+<details class="pdi" id="pdL"><summary id="pdLs"></summary><div class="pdr">
+<button type="button" class="pdb" data-l="en" onclick="setLang('en')">English</button>
+<button type="button" class="pdb" data-l="ar" onclick="setLang('ar')">عربي</button>
+<button type="button" class="pdb" data-l="hi" onclick="setLang('hi')">हिंदी</button></div></details>
+<details class="pdi" id="pdT"><summary id="pdTs"></summary><div class="pdr seg">
+<button type="button" class="pdb" data-t="light" onclick="pdTheme('light')"></button>
+<button type="button" class="pdb" data-t="dark" onclick="pdTheme('dark')"></button>
+<button type="button" class="pdb" data-t="hc" onclick="pdTheme('hc')"></button>
+<button type="button" class="pdb" data-t="claude" onclick="pdTheme('claude')"></button></div></details>
+<details class="pdi" id="gdet"><summary id="gs"></summary><div class="gt" id="gl"></div><button class="b" style="width:100%;padding:10px" onclick="copyG()" id="gc"></button></details>
+</aside>
 <div id="rp"></div>
 <script>
 var T={
@@ -297,30 +369,31 @@ function has(k){return x.ad.some(function(i){return i[0]===k})}
 var cap=x.Vcp||x.vc,tmm=x.tp>0?Math.round(x.tp*1000):x.th,thOK=!(x.tp>0)||tmm>=x.th,pOK=x.vu<=cap,bOK=x.br<=x.brL,fOK=x.fos>=2,all=pOK&&bOK&&fOK&&thOK;
 var inp=[["Maximum jacking force",f0(x.F)+" kN ("+(x.F/Gq).toFixed(1)+" Ton)"],
 ["Thrust wall width",mt(x.W,"W")+(has("dw")?" (taken from shaft limit)":has("w")?" (assumed)":"")],
-["Thrust wall height",mt(x.H,"H")+(has("h")?" (calculated for FOS ≥ 2.00)":"")],
+["Thrust wall height",mt(x.H,"H")+(has("h")?" (calculated for FOS ≥ 2.00)":"")],
 ["Soil cover depth to wall top",mt(x.Z,"Z")+(has("z")?" (assumed)":"")],
 ["Soil / ground condition",(x.si===5?"User-defined soil parameters":E["s"+(x.si+1)])+" (φ = "+x.phi+"°, c = "+x.c+" kPa, γ = "+x.gam+" kN/m³)"+(x.ds?" (default)":"")],
 ["Groundwater table",x.gw===null?"Not considered (no groundwater data entered)":mt(x.gw,"gw")+" below ground level"],
 ["Jacking reaction plate (equivalent square)",x.pl.toFixed(2)+" m × "+x.pl.toFixed(2)+" m"+(has("plate")?" (assumed)":"")],
 ["Concrete grade","M"+x.fck+" (f′c = "+x.fck+" MPa)"+(x.dc?" (default)":"")]];
 if(x.tp>0)inp.push(["Provided wall thickness",tmm+" mm"]);
-if(x.D>0)inp.push(["Maximum wall-width limit (shaft constraint)",mt(x.D,"D")]);
-var res=[["Applied jacking load",f0(x.F)+" kN ("+f0(x.F/Gq)+" Ton)"],["Passive soil resistance",f0(x.Fp)+" kN ("+f0(x.Fp/Gq)+" Ton), Kp = "+x.Kp.toFixed(2)],["Factor of safety (FOS)",x.fos.toFixed(2)+" (required ≥ 2.00)"],["Minimum concrete thickness",x.th+" mm"]];
+if(x.D>0)inp.push(["Maximum wall-width limit (Box 6)",mt(x.D,"D")]);
+var res=[["Applied jacking load",f0(x.F)+" kN ("+f0(x.F/Gq)+" Ton)"],["Passive soil resistance",f0(x.Fp)+" kN ("+f0(x.Fp/Gq)+" Ton), Kp = "+x.Kp.toFixed(2)],["Factor of safety (FOS)",x.fos.toFixed(2)+" (required ≥ 2.00)"],["Minimum concrete thickness",x.th+" mm"]];
 if(x.tp>0)res.push(["Provided concrete thickness",tmm+" mm"+(thOK?" (not less than minimum required)":" (LESS than minimum required)")]);
-var chk=[["Soil resistance (Rankine passive)","FOS "+x.fos.toFixed(2)+" ≥ 2.00",fOK?"PASS":"FAIL"],["Punching shear, ACI 318 (at "+tmm+" mm)",f0(x.vu)+" kN ≤ "+f0(cap)+" kN (capacity), utilization "+Math.round(x.vu/cap*100)+"%",pOK?"PASS":"FAIL"],["Concrete bearing stress",x.br.toFixed(2)+" MPa ≤ "+x.brL.toFixed(2)+" MPa (limit)",bOK?"PASS":"FAIL"]];
+var chk=[["Soil resistance (Rankine passive)","FOS "+x.fos.toFixed(2)+" ≥ 2.00",fOK?"PASS":"FAIL"],["Punching shear, ACI 318 (at "+tmm+" mm)",f0(x.vu)+" kN ≤ "+f0(cap)+" kN (capacity), utilization "+Math.round(x.vu/cap*100)+"%",pOK?"PASS":"FAIL"],["Concrete bearing stress",x.br.toFixed(2)+" MPa ≤ "+x.brL.toFixed(2)+" MPa (limit)",bOK?"PASS":"FAIL"]];
 if(x.tp>0)chk.splice(2,0,["Provided thickness vs minimum",tmm+" mm ≥ "+x.th+" mm",thOK?"PASS":"FAIL"]);
 if(x.wet!==null)chk.push(["Worst case: water table at ground surface",f0(x.wet)+" kN ("+f0(x.wet/Gq)+" Ton), FOS = "+(x.wet/x.F).toFixed(2),x.wet/x.F>=2?"PASS":"REVIEW"]);
 var cau=x.wn.some(function(k){return k===1||k===3||k===6||k===11});
-var st=all?(cau?"PASS WITH REMARKS – STRUCTURAL ENGINEER REVIEW REQUIRED":"ADEQUATE – PASS (FOR CHECKS PERFORMED)"):"NOT ADEQUATE – REVISE DESIGN ("+[fOK?"":"FOS "+x.fos.toFixed(2)+" < 2.00",pOK?"":"punching shear",bOK?"":"concrete bearing",thOK?"":"provided thickness"].filter(Boolean).join(", ")+")";
+var gwl=x.wet!==null&&x.wet/x.F<2;var st=all?(cau||gwl?"PASS WITH REMARKS – "+(cau&&gwl?"STRUCTURAL ENGINEER REVIEW AND GROUNDWATER CONTROL REQUIRED":cau?"STRUCTURAL ENGINEER REVIEW REQUIRED":"GROUNDWATER CONTROL REQUIRED")+" (SEE REMARKS)":"ADEQUATE – PASS (FOR CHECKS PERFORMED)"):"NOT ADEQUATE – REVISE DESIGN ("+[fOK?"":"FOS "+x.fos.toFixed(2)+" < 2.00",pOK?"":"punching shear",bOK?"":"concrete bearing",thOK?"":"provided thickness"].filter(Boolean).join(", ")+")";
 var opt=null;if(x.opts)opt=x.opts.map(function(o){return["Width "+o[0]+" m",o[1]?"Height "+o[1]+" m, wall bottom at "+(x.Z+o[1]).toFixed(1)+" m depth":"More than 15 m needed",""]});
-var bs=["Passive earth resistance by Rankine theory (no wall friction, no lateral load spread).","Jacking load = maximum rated jack force; required factor of safety ≥ 2.00.","Punching shear to ACI 318 (load factor 1.6, strength reduction factor φ = 0.75, vc = 0.33√f′c). Concrete bearing limit = 0.5525 f′c.",x.gw===null?"No groundwater data entered; the worst case with the water table at ground surface is shown for information.":"Groundwater at the stated depth is included in the passive resistance."];
+var dt0=new Date(),rid="TW-"+dt0.getFullYear()+("0"+(dt0.getMonth()+1)).slice(-2)+("0"+dt0.getDate()).slice(-2)+"-"+("00000000"+crc(new TextEncoder().encode([x.F.toFixed(1),x.Fp.toFixed(1),x.fos.toFixed(3),x.th,x.W,x.H,x.Z,x.pl,x.fck,st].join("|"))).toString(16).toUpperCase()).slice(-8);
+var bs=["Passive earth resistance by Rankine theory (no wall friction, no lateral load spread).","Jacking load = maximum rated jack force; required factor of safety ≥ 2.00.","Punching shear to ACI 318 (load factor 1.6, strength reduction factor φ = 0.75, vc = 0.33√f′c). Concrete bearing limit = 0.5525 f′c.",x.gw===null?"No groundwater data entered; the worst case with the water table at ground surface is shown for information.":"Groundwater at the stated depth is included in the passive resistance."];
 var rm=x.wn.map(function(k){return k===5?"The wall width exceeds the shaft diameter / maximum wall width: reduce the width and increase the height, or improve the ground.":WN.en[k].replace(/ Meter/g," m")});var asmd=has("z")||has("plate")||has("w")||x.ds||x.dc;
 if(x.si===5)rm.push("Custom soil / rock parameters (φ, c, γ) were entered by the user; their source must be stated and confirmed by the geotechnical engineer.");if(asmd)rm.push("Values marked (assumed) or (default) were not entered; default values were used. Confirm against project data.");if(x.wet!==null&&x.wet/x.F<2)rm.push("If the water table rises to ground surface, FOS falls below 2.00; groundwater control is required.");
 var h=[["Project",$("pn").value.trim()],["Document no.",$("dn").value.trim()],["Equipment / drive",$("eq").value.trim()],["Drawing ref.",$("dr").value.trim()],["Geotechnical ref.",$("gr").value.trim()],["Date",new Date().toLocaleDateString("en-GB")]].filter(function(a){return a[1]});
-return{stn:asmd?"Result is valid for the values listed above; items marked (assumed) or (default) are to be confirmed against project data.":"",t:"MICROTUNNELING THRUST / BACK WALL DESIGN CALCULATION",h:h,inp:inp,res:res,chk:chk,opt:opt,st:st,ok:all,bs:bs,rm:rm,note:"Preliminary thrust wall bearing and sizing calculation. Reinforcement design, bending moment checks, load eccentricity and shaft wall construction drawings shall be verified and approved by a licensed structural / geotechnical engineer before execution."}}
+return{fid:"Preliminary calculation – valid only as a complete report including Design Basis, Remarks and Note. Report ID: "+rid,stn:asmd?"Result is valid for the values listed above; items marked (assumed) or (default) are to be confirmed against project data.":"",t:"MICROTUNNELING THRUST / BACK WALL DESIGN CALCULATION",h:h,inp:inp,res:res,chk:chk,opt:opt,st:st,ok:all,bs:bs,rm:rm,note:"Preliminary thrust wall bearing and sizing calculation. Reinforcement design, bending moment checks, load eccentricity and shaft wall construction drawings shall be verified and approved by a licensed structural / geotechnical engineer before execution."}}
 function pdf(){calc();if(!R)return;var d=sub(),h="<div class=s1>"+esc(d.t)+"</div><table class=hdr>";for(var i=0;i<d.h.length;i+=2){var q=d.h[i+1];h+="<tr><td"+(q?"":" colspan=2")+"><b>"+esc(d.h[i][0])+":</b> "+esc(d.h[i][1])+"</td>"+(q?"<td><b>"+esc(q[0])+":</b> "+esc(q[1])+"</td>":"")+"</tr>"}h+="</table><table><colgroup><col style='width:48%'><col style='width:40%'><col style='width:12%'></colgroup>";
 function sec(n,rows){h+="<tr class=sh><td colspan=3>"+esc(n)+"</td></tr>";rows.forEach(function(r){h+="<tr><td style='width:44%'>"+esc(r[0])+"</td>"+(r[2]!==undefined&&r[2]!==""?"<td class=v style='width:40%'>"+esc(r[1])+"</td><td class=s>"+esc(r[2])+"</td>":"<td class=v colspan=2>"+esc(r[1])+"</td>")+"</tr>"})}
-sec("1. DESIGN INPUT PARAMETERS",d.inp);sec("2. CALCULATION RESULTS",d.res);sec("3. STRUCTURAL & GEOTECHNICAL VERIFICATION CHECKS",d.chk);if(d.opt)sec("WALL SIZE OPTIONS (FOS ≥ 2.00)",d.opt.map(function(r){return[r[0],r[1]]}));h+="</table><div class=stt>OVERALL STATUS: "+esc(d.st)+(d.stn?"<div class=stn>"+esc(d.stn)+"</div>":"")+"</div><div class=bs><p><b>4. DESIGN BASIS</b></p>"+d.bs.map(function(b){return"<p>• "+esc(b)+"</p>"}).join("")+(d.rm.length?"<p><b>REMARKS</b></p>"+d.rm.map(function(b){return"<p>• "+esc(b)+"</p>"}).join(""):"")+"<p><b>NOTE:</b> "+esc(d.note)+"</p></div><table class=sg><tr><td><b>Prepared by:</b><br><br>Name:<br>Signature / Date:</td><td><b>Checked by:</b><br><br>Name:<br>Signature / Date:</td><td><b>Approved by:</b><br><br>Name:<br>Signature / Date:</td></tr></table>";
+sec("1. DESIGN INPUT PARAMETERS",d.inp);sec("2. CALCULATION RESULTS",d.res);sec("3. STRUCTURAL & GEOTECHNICAL VERIFICATION CHECKS",d.chk);if(d.opt)sec("WALL SIZE OPTIONS (FOS ≥ 2.00)",d.opt.map(function(r){return[r[0],r[1]]}));h+="</table><div class=stt>OVERALL STATUS: "+esc(d.st)+(d.stn?"<div class=stn>"+esc(d.stn)+"</div>":"")+"</div><div class=bs><p><b>4. DESIGN BASIS</b></p>"+d.bs.map(function(b){return"<p>• "+esc(b)+"</p>"}).join("")+(d.rm.length?"<p><b>REMARKS</b></p>"+d.rm.map(function(b){return"<p>• "+esc(b)+"</p>"}).join(""):"")+"<p><b>NOTE:</b> "+esc(d.note)+"</p></div><table class=sg><tr><td><b>Prepared by:</b><br><br>Name:<br>Signature / Date:</td><td><b>Checked by:</b><br><br>Name:<br>Signature / Date:</td><td><b>Approved by:</b><br><br>Name:<br>Signature / Date:</td></tr></table><div class=fn>"+esc(d.fid)+"</div>";
 var rp=$("rp");var sc=d.inp.length+d.res.length+d.chk.length+(d.opt?d.opt.length:0)+d.bs.length+d.rm.length+Math.ceil(d.h.length/2);rp.className="sub"+(sc<=21?" rm":sc<=25?"":sc<=29?" md":" tt");rp.innerHTML=h;var o=document.title;document.title="Thrust-Wall-Report";window.print();document.title=o;setTimeout(function(){rp.className=""},1500)}
 function crc(b){var t=crc.t,c,n,k;if(!t){t=crc.t=[];for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}c=0xFFFFFFFF;for(n=0;n<b.length;n++)c=t[(c^b[n])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
 function zip(f){var te=new TextEncoder(),out=[],cd=[],off=0,cs=0;function u(n,v){var a=[];for(var i=0;i<n;i++){a.push(v&255);v=Math.floor(v/256)}return a}f.forEach(function(x){var nm=te.encode(x.n),d=te.encode(x.d),c=crc(d),h=[].concat(u(4,0x04034b50),u(2,20),u(2,0x800),u(2,0),u(2,0),u(2,33),u(4,c),u(4,d.length),u(4,d.length),u(2,nm.length),u(2,0));out.push(Uint8Array.from(h),nm,d);cd.push(Uint8Array.from([].concat(u(4,0x02014b50),u(2,20),u(2,20),u(2,0x800),u(2,0),u(2,0),u(2,33),u(4,c),u(4,d.length),u(4,d.length),u(2,nm.length),u(2,0),u(2,0),u(2,0),u(2,0),u(4,0),u(4,off))),nm);off+=h.length+nm.length+d.length});cd.forEach(function(a){cs+=a.length});out=out.concat(cd);out.push(Uint8Array.from([].concat(u(4,0x06054b50),u(2,0),u(2,0),u(2,f.length),u(2,f.length),u(4,cs),u(4,off),u(2,0))));return new Blob(out,{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
@@ -329,11 +402,11 @@ function row(c,st,mg,ht){rows.push({c:c,st:st,mg:mg,ht:ht})}
 function ln(t,w){return Math.max(1,Math.ceil(t.length/w))*15}
 row([d.t],[1],true,24);d.h.forEach(function(a){row([a[0],a[1]],[4,3],false)});row([""],[0],false);
 function sec(n,rs){row([n],[2,2,2],true);rs.forEach(function(r){var three=r[2]!==undefined&&r[2]!=="";row(three?[r[0],r[1],r[2]]:[r[0],r[1]],three?[3,4,4]:[3,4],false,Math.max(ln(r[0],44),ln(r[1],three?44:60)))})}
-sec("1. DESIGN INPUT PARAMETERS",d.inp);sec("2. CALCULATION RESULTS",d.res);sec("3. STRUCTURAL & GEOTECHNICAL VERIFICATION CHECKS",d.chk);if(d.opt)sec("WALL SIZE OPTIONS (FOS ≥ 2.00)",d.opt.map(function(r){return[r[0],r[1]]}));
-row([""],[0],false);row(["OVERALL STATUS: "+d.st],[2,2,2],true,22);if(d.stn)row([d.stn],[5],true,ln(d.stn,105));row([""],[0],false);
+sec("1. DESIGN INPUT PARAMETERS",d.inp);sec("2. CALCULATION RESULTS",d.res);sec("3. STRUCTURAL & GEOTECHNICAL VERIFICATION CHECKS",d.chk);if(d.opt)sec("WALL SIZE OPTIONS (FOS ≥ 2.00)",d.opt.map(function(r){return[r[0],r[1]]}));
+row([""],[0],false);row(["OVERALL STATUS: "+d.st],[2,2,2],true,Math.max(22,ln("OVERALL STATUS: "+d.st,85)));if(d.stn)row([d.stn],[5],true,ln(d.stn,105));row([""],[0],false);
 row(["4. DESIGN BASIS"],[2,2,2],true);d.bs.forEach(function(b){row(["• "+b],[5],true,ln(b,105))});
 if(d.rm.length){row(["REMARKS"],[2,2,2],true);d.rm.forEach(function(b){row(["• "+b],[5],true,ln(b,105))})}
-row(["NOTE: "+d.note],[5],true,ln(d.note,105));row([""],[0],false);["Prepared by:  (Name / Signature / Date)","Checked by:  (Name / Signature / Date)","Approved by:  (Name / Signature / Date)"].forEach(function(t){row([t],[3,3,3],true,48)});
+row(["NOTE: "+d.note],[5],true,ln(d.note,105));row([""],[0],false);["Prepared by:  (Name / Signature / Date)","Checked by:  (Name / Signature / Date)","Approved by:  (Name / Signature / Date)"].forEach(function(t){row([t],[3,3,3],true,48)});row([""],[0],false);row([d.fid],[5],true,ln(d.fid,105));
 var sd="",mc="";rows.forEach(function(r,i){var n=i+1;sd+="<row r='"+n+"'"+(r.ht?" ht='"+r.ht+"' customHeight='1'":"")+">";for(var j=0;j<3;j++){var v=r.c[j],stl=r.st[j];if(r.mg&&j>0)stl=r.st[0];if(v===undefined&&!(r.mg&&j>0))continue;if(v===undefined)v="";var ref="ABC".charAt(j)+n;sd+="<c r='"+ref+"' s='"+(stl||0)+"'"+(v===""?"/>":" t='inlineStr'><is><t xml:space='preserve'>"+esc(v)+"</t></is></c>")}sd+="</row>";if(r.mg)mc+="<mergeCell ref='A"+n+":C"+n+"'/>"});
 var H="<?xml version='1.0' encoding='UTF-8' standalone='yes'?>",M="http://schemas.openxmlformats.org/spreadsheetml/2006/main",P="http://schemas.openxmlformats.org/package/2006/relationships",O="http://schemas.openxmlformats.org/officeDocument/2006/relationships",C="application/vnd.openxmlformats-officedocument.spreadsheetml.";
 var bd="<border><left style='thin'/><right style='thin'/><top style='thin'/><bottom style='thin'/><diagonal/></border>";
@@ -474,6 +547,54 @@ if(EMB){
   if((dy>0&&top)||(dy<0&&bot)){sent=true;try{window.parent.postMessage({type:"mt-edge"},location.origin)}catch(x){}}
  },{passive:true});
 }
+})();
+</script>
+<script>
+/* Build 56 — profile/menu button + side menu. Language / theme / Quick Guide live in the menu (like the live app's profile menu).
+   Uses the page's own setLang() and data-theme; no calculation / formula code is touched. Not active in embed mode. */
+(function(){
+"use strict";
+var EMB=/(?:\?|&)embed=1(?:&|$)/.test(location.search)&&window.parent!==window;
+var root=document.documentElement;
+var THS=["light","dark","hc","claude"];
+var LB={
+hi:{l:"भाषा",t:"थीम",q:"क्विक गाइड",h:"किसी भी सेक्शन पर टैप करके खोलें / बंद करें",x:"बंद करें",m:"मेन्यू",th:["लाइट","डार्क","हाई कॉन्ट्रास्ट","क्लॉड"]},
+en:{l:"Language",t:"Theme",q:"Quick Guide",h:"Tap any section to expand / collapse",x:"Close",m:"Menu",th:["Light","Dark","High Contrast","Claude"]},
+ar:{l:"اللغة",t:"المظهر",q:"الدليل السريع",h:"اضغط على أي قسم لفتحه / إغلاقه",x:"إغلاق",m:"القائمة",th:["فاتح","داكن","تباين عالٍ","كلود"]}};
+function sv(k,v){if(EMB)return;try{localStorage.setItem(k,v)}catch(e){}}
+function ld(k){if(EMB)return null;try{return localStorage.getItem(k)}catch(e){return null}}
+function cur(){var d=root.getAttribute("data-theme");if(THS.indexOf(d)>=0)return d;return matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"}
+function paint(){
+ var lb=LB[L]||LB.en,x;
+ $("pdLs").textContent=lb.l;$("pdTs").textContent=lb.t;$("pdx").setAttribute("aria-label",lb.x);$("pb").setAttribute("aria-label",lb.m);
+ var ls=document.querySelectorAll("#pdL [data-l]");for(x=0;x<ls.length;x++){var on=ls[x].dataset.l===L;ls[x].classList.toggle("on",on);ls[x].setAttribute("aria-pressed",on?"true":"false")}
+ var c=cur(),ts=document.querySelectorAll("#pdT [data-t]");
+ for(x=0;x<ts.length;x++){var t=ts[x],o=t.dataset.t===c;t.textContent=lb.th[THS.indexOf(t.dataset.t)];t.classList.toggle("on",o);t.setAttribute("aria-pressed",o?"true":"false")}
+}
+var _sl=window.setLang;
+window.setLang=function(l){var r=_sl.apply(this,arguments);try{paint();sv("mtLang",l)}catch(e){}return r};
+window.pdTheme=function(v){if(THS.indexOf(v)<0)return;root.setAttribute("data-theme",v);sv("mtTheme",v);paint()};
+window.pdOpen=function(){try{closePop()}catch(e){}document.body.classList.add("pdopen");fitT();$("pd").setAttribute("aria-hidden","false");$("pb").setAttribute("aria-expanded","true");setTimeout(function(){var b=$("pdx");if(b)b.focus()},60)};
+window.pdClose=function(){if(!document.body.classList.contains("pdopen"))return;document.body.classList.remove("pdopen");$("pd").setAttribute("aria-hidden","true");$("pb").setAttribute("aria-expanded","false");try{$("pb").focus()}catch(e){}};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")pdClose()});
+var SN={hi:["पास और चेक","चेक्स लाइन","वॉल ऑप्शन टेबल"],en:["PASS AND CHECK","CHECKS LINE","WALL OPTIONS TABLE"],ar:["آمن وتحقق","سطر الفحوصات","جدول خيارات الجدار"]};
+var KEYS=["jack","plate","w","h","thp","dia","z","gw","soil","conc"];
+window.renderG=function(l){
+ var g=GD[l],b=GL[l],t=T[l],lb=LB[l]||LB.en;
+ var h='<div class="gi">'+g.e0+'</div><div class="gh">'+lb.h+'</div>';
+ g.i.forEach(function(x,n){
+  h+='<details class="gs"><summary>'+(n+1)+'. '+String((t&&t[KEYS[n]])||x[0]).replace(/\s*\([^)]*\)\s*$/,'')+'</summary><div class="gb">';
+  for(var k=1;k<9;k++)h+='<div class="gr"><b>'+b[k-1]+':</b> '+x[k]+'</div>';
+  h+='</div></details>'});
+ g.z.forEach(function(z,n){h+='<details class="gs"><summary>'+(SN[l]||SN.en)[n]+'</summary><div class="gb"><div class="gr">'+z[1]+'</div></div></details>'});
+ $("gl").innerHTML=h;$("gs").textContent=lb.q;$("gc").textContent=g.cp};
+function fitT(){var e=$("pdt");if(!e)return;e.style.whiteSpace="nowrap";var z=15;e.style.fontSize=z+"px";while(e.scrollWidth>e.clientWidth+1&&z>8){z-=.5;e.style.fontSize=z+"px"}}
+window.addEventListener("resize",fitT);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitT);
+var sl=ld("mtLang"),st=ld("mtTheme");
+if(st&&THS.indexOf(st)>=0)root.setAttribute("data-theme",st);
+if(sl&&T[sl]&&sl!==L)setLang(sl);
+renderG(L);paint();fitT();
 })();
 </script>
 </body>
