@@ -206,12 +206,12 @@ html.emb .hy{margin-top:12px}@media print{.hy{display:none!important}}
 </div>
 <details id="hyd" class="hy"><summary id="hy_s"></summary>
 <div class="g" id="hy_g">
-<div class="f"><label data-h="p"></label><div class="ib"><input type="text" id="hy_p" inputmode="decimal" autocomplete="off"><select id="hy_pu" class="hs"><option value="psi">psi</option><option value="bar">bar</option></select></div></div>
-<div class="f"><label data-h="bs"></label><select id="hy_bs"><option value="g" data-h="b1"></option><option value="m" data-h="b2"></option><option value="r" data-h="b3"></option></select></div>
-<div class="f"><label data-h="d"></label><div class="ib"><input type="text" id="hy_d" inputmode="decimal" autocomplete="off"><select id="hy_du" class="hs"><option value="mm">mm</option><option value="in">in</option></select></div></div>
+<div class="f"><label data-h="p"></label><div class="ib"><input type="text" id="hy_p" inputmode="decimal" autocomplete="off"><input type="hidden" id="hy_pu" value="psi"><button type="button" class="ub" data-hid="hy_pu" aria-haspopup="listbox" aria-expanded="false" onclick="hyPop('hy_pu')"></button></div></div>
+<div class="f"><label data-h="bs"></label><div class="ib"><input type="hidden" id="hy_bs" value="g"><button type="button" class="ub wide" data-hid="hy_bs" aria-haspopup="listbox" aria-expanded="false" onclick="hyPop('hy_bs')"></button></div></div>
+<div class="f"><label data-h="d"></label><div class="ib"><input type="text" id="hy_d" inputmode="decimal" autocomplete="off"><input type="hidden" id="hy_du" value="mm"><button type="button" class="ub" data-hid="hy_du" aria-haspopup="listbox" aria-expanded="false" onclick="hyPop('hy_du')"></button></div></div>
 <div class="f"><label data-h="n"></label><input type="text" id="hy_n" inputmode="numeric" autocomplete="off"></div>
-<div class="f"><label data-h="dir"></label><select id="hy_dir"><option value="e" data-h="e1"></option><option value="r" data-h="e2"></option></select></div>
-<div class="f" id="hy_rw" style="display:none"><label data-h="r"></label><div class="ib"><input type="text" id="hy_r" inputmode="decimal" autocomplete="off"><select id="hy_ru" class="hs" disabled><option id="hy_ruo">mm</option></select></div></div>
+<div class="f"><label data-h="dir"></label><div class="ib"><input type="hidden" id="hy_dir" value="e"><button type="button" class="ub wide" data-hid="hy_dir" aria-haspopup="listbox" aria-expanded="false" onclick="hyPop('hy_dir')"></button></div></div>
+<div class="f" id="hy_rw" style="display:none"><label data-h="r"></label><div class="ib"><input type="text" id="hy_r" inputmode="decimal" autocomplete="off"><span class="ub us" id="hy_ruo">mm</span></div></div>
 </div>
 <details class="hy2"><summary data-h="o"></summary>
 <div class="g" style="margin-top:10px">
@@ -636,7 +636,12 @@ var W12={hi:"बॉक्स 1 का बल psi/bar हेल्पर से �
 for(var l in W12)WN[l][12]=W12[l];
 var LAST=null;
 function rd(id){BAD=[];var e=$(id).value.trim()==="",v=num(id),b=BAD.length>0;BAD=[];return{e:e,v:v,b:b}}
-function fill(){var t=HT[L]||HT.en;document.querySelectorAll("#hyd [data-h]").forEach(function(e){e.textContent=t[e.dataset.h]});$("hy_s").textContent=t.s;$("hy_ap").textContent=t.ap;$("hy_ruo").textContent=$("hy_du").value;hyc()}
+var HO=function(){var t=HT[L]||HT.en;return{hy_pu:[["psi","psi"],["bar","bar"]],hy_du:[["mm","mm"],["in","in"]],hy_bs:[["g",t.b1],["m",t.b2],["r",t.b3]],hy_dir:[["e",t.e1],["r",t.e2]]}};
+function hl(){var o=HO();document.querySelectorAll("#hyd .ub[data-hid]").forEach(function(b){var id=b.dataset.hid,v=$(id).value,x=o[id].filter(function(q){return q[0]===v})[0];b.innerHTML='<span class="ul"></span>'+CH;b.firstChild.textContent=x?x[1]:v;b.setAttribute("aria-expanded","false")})}
+function hyPlace(id){var p=$("pp"),b=document.querySelector('.ub[data-hid="'+id+'"]');if(!p||!b)return;p.style.maxHeight="";var r=b.getBoundingClientRect(),wide=b.classList.contains("wide"),w=wide?Math.max(r.width,220):150,rtl=document.documentElement.dir==="rtl",lf=wide?(rtl?r.right-w:r.left):(rtl?r.left:r.right-w);lf=Math.max(8,Math.min(lf,innerWidth-w-8));p.style.width=w+"px";p.style.left=lf+"px";var ph=p.offsetHeight,sb=innerHeight-r.bottom-14,sa=r.top-14;if(ph>sb&&sa>sb){p.style.maxHeight=Math.min(ph,sa)+"px";p.style.top=Math.max(8,r.top-6-Math.min(ph,sa))+"px"}else{p.style.maxHeight=Math.min(ph,sb)+"px";p.style.top=(r.bottom+6)+"px"}}
+window.hyPop=function(id){var b=document.querySelector('.ub[data-hid="'+id+'"]');if(b.classList.contains("open")){closePop();return}closePop();var p=document.createElement("div");p.id="pp";p.className="pp";p.setAttribute("role","listbox");p.dir=document.documentElement.dir;var cu=$(id).value;HO()[id].forEach(function(o){var i=document.createElement("button");i.type="button";i.className="pi"+(o[0]===cu?" on":"");i.setAttribute("role","option");i.setAttribute("aria-selected",o[0]===cu?"true":"false");i.textContent=o[1];i.onclick=function(){$(id).value=o[0];closePop();hl();hyc();b.focus()};p.appendChild(i)});document.body.appendChild(p);b.classList.add("open");b.setAttribute("aria-expanded","true");hyPlace(id)};
+window.addEventListener("scroll",function(){var b=document.querySelector(".ub.open[data-hid]");if(b)hyPlace(b.dataset.hid)},true);window.addEventListener("resize",function(){var b=document.querySelector(".ub.open[data-hid]");if(b)hyPlace(b.dataset.hid)});
+function fill(){var t=HT[L]||HT.en;document.querySelectorAll("#hyd [data-h]").forEach(function(e){e.textContent=t[e.dataset.h]});$("hy_s").textContent=t.s;$("hy_ap").textContent=t.ap;hl();hyc()}
 window.hyc=function(){var t=HT[L]||HT.en,rt=$("hy_dir").value==="r",o=$("hy_res"),b=$("hy_ap");$("hy_rw").style.display=rt?"":"none";$("hy_ruo").textContent=$("hy_du").value;LAST=null;b.disabled=true;
 var P=rd("hy_p"),D=rd("hy_d"),N=rd("hy_n"),R=rd("hy_r"),RV=rd("hy_rv"),RT=rd("hy_rt"),EF=rd("hy_ef"),bad=[];
 if(P.e&&D.e&&N.e){o.textContent=t.none;return}
@@ -654,7 +659,7 @@ if(RT.e)s+="\n"+t.nr;if(EF.e)s+="\n"+t.ne;if(bs==="g")s+="\n"+t.ng;if(!RV.e&&P.v
 o.textContent=s;b.disabled=false};
 window.hyApply=function(){if(!LAST)return;window.HYR=LAST;U.jk="kn";$("jk").value=String(LAST.kn);ui();calc();$("hy_res").textContent+="\n"+(HT[L]||HT.en).ap2};
 var _s2=window.setLang;window.setLang=function(l){var r=_s2.apply(this,arguments);try{fill()}catch(e){}return r};
-document.querySelectorAll("#hyd input,#hyd select").forEach(function(e){e.addEventListener("input",hyc);e.addEventListener("change",hyc)});
+document.querySelectorAll("#hyd input").forEach(function(e){e.addEventListener("input",hyc);e.addEventListener("change",hyc)});
 fill();
 })();
 </script>
