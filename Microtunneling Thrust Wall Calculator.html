@@ -206,12 +206,12 @@ html.emb .hy{margin-top:12px}@media print{.hy{display:none!important}}
 </div>
 <details id="hyd" class="hy"><summary id="hy_s"></summary>
 <div class="g" id="hy_g">
-<div class="f"><label data-h="p"></label><div class="ib"><input type="text" id="hy_p" inputmode="decimal" autocomplete="off"><input type="hidden" id="hy_pu" value="psi"><button type="button" class="ub" data-hid="hy_pu" aria-haspopup="listbox" aria-expanded="false" onclick="hyPop('hy_pu')"></button></div></div>
+<div class="f"><label data-h="p" class="req"></label><div class="ib"><input type="text" id="hy_p" inputmode="decimal" autocomplete="off"><input type="hidden" id="hy_pu" value="psi"><button type="button" class="ub" data-hid="hy_pu" aria-haspopup="listbox" aria-expanded="false" onclick="hyPop('hy_pu')"></button></div></div>
 <div class="f"><label data-h="bs"></label><div class="ib"><input type="hidden" id="hy_bs" value="g"><button type="button" class="ub wide" data-hid="hy_bs" aria-haspopup="listbox" aria-expanded="false" onclick="hyPop('hy_bs')"></button></div></div>
-<div class="f"><label data-h="d"></label><div class="ib"><input type="text" id="hy_d" inputmode="decimal" autocomplete="off"><input type="hidden" id="hy_du" value="mm"><button type="button" class="ub" data-hid="hy_du" aria-haspopup="listbox" aria-expanded="false" onclick="hyPop('hy_du')"></button></div></div>
-<div class="f"><label data-h="n"></label><input type="text" id="hy_n" inputmode="numeric" autocomplete="off"></div>
+<div class="f"><label data-h="d" class="req"></label><div class="ib"><input type="text" id="hy_d" inputmode="decimal" autocomplete="off"><input type="hidden" id="hy_du" value="mm"><button type="button" class="ub" data-hid="hy_du" aria-haspopup="listbox" aria-expanded="false" onclick="hyPop('hy_du')"></button></div></div>
+<div class="f"><label data-h="n" class="req"></label><input type="text" id="hy_n" inputmode="numeric" autocomplete="off"></div>
 <div class="f"><label data-h="dir"></label><div class="ib"><input type="hidden" id="hy_dir" value="e"><button type="button" class="ub wide" data-hid="hy_dir" aria-haspopup="listbox" aria-expanded="false" onclick="hyPop('hy_dir')"></button></div></div>
-<div class="f" id="hy_rw" style="display:none"><label data-h="r"></label><div class="ib"><input type="text" id="hy_r" inputmode="decimal" autocomplete="off"><span class="ub us" id="hy_ruo">mm</span></div></div>
+<div class="f" id="hy_rw" style="display:none"><label data-h="r" class="req"></label><div class="ib"><input type="text" id="hy_r" inputmode="decimal" autocomplete="off"><span class="ub us" id="hy_ruo">mm</span></div></div>
 </div>
 <details class="hy2"><summary data-h="o"></summary>
 <div class="g" style="margin-top:10px">
@@ -660,6 +660,7 @@ o.textContent=s;b.disabled=false};
 window.hyApply=function(){if(!LAST)return;window.HYR=LAST;U.jk="kn";$("jk").value=String(LAST.kn);ui();calc();$("hy_res").textContent+="\n"+(HT[L]||HT.en).ap2};
 var _s2=window.setLang;window.setLang=function(l){var r=_s2.apply(this,arguments);try{fill()}catch(e){}return r};
 document.querySelectorAll("#hyd input").forEach(function(e){e.addEventListener("input",hyc);e.addEventListener("change",hyc)});
+document.addEventListener("click",function(e){var h=$("hyd");if(!h||!h.open)return;if(e.target.closest("#hyd")||e.target.closest("#pp"))return;h.open=false;closePop()});
 fill();
 })();
 </script>
